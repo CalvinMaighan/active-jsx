@@ -25,7 +25,10 @@
     "web-components",
     "static-html"
   ],
-  "sideEffects": false,
+  "sideEffects": [
+    "./dist/client/jsx-dev-runtime.js",
+    "./dist/server/jsx-dev-runtime.js"
+  ],
   "files": [
     "dist",
     "LICENSE",
