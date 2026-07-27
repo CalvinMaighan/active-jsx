@@ -1,0 +1,11 @@
+node_modules
+dist
+.size
+.verify
+.tmp
+*.tgz
+*.log
+.DS_Store
+.env
+.env.*
+coverage

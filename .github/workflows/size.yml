@@ -1,0 +1,40 @@
+name: size
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  size:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - run: bun install --frozen-lockfile
+
+      - name: Measure
+        id: measure
+        run: |
+          {
+            echo "report<<EOF"
+            bun run scripts/size.ts || true
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Comment
+        uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          header: size
+          message: |
+            ### Bundle size
+
+            ```
+            ${{ steps.measure.outputs.report }}
+            ```

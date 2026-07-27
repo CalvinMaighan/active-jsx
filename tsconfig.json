@@ -1,0 +1,42 @@
+{
+  "compilerOptions": {
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "moduleDetection": "force",
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
+    "verbatimModuleSyntax": true,
+    "noEmit": true,
+
+    "jsx": "react-jsx",
+    "jsxImportSource": "@calvinjs/active-jsx",
+
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+
+    "baseUrl": ".",
+    "paths": {
+      "@calvinjs/active-jsx": ["./src/index.ts"],
+      "@calvinjs/active-jsx/client": ["./src/client/index.ts"],
+      "@calvinjs/active-jsx/server": ["./src/server/index.ts"],
+      "@calvinjs/active-jsx/jsx-runtime": ["./src/client/jsx-runtime.ts"],
+      "@calvinjs/active-jsx/jsx-dev-runtime": [
+        "./src/client/jsx-dev-runtime.ts"
+      ],
+      "@calvinjs/active-jsx/server/jsx-runtime": [
+        "./src/server/jsx-runtime.ts"
+      ],
+      "@calvinjs/active-jsx/server/jsx-dev-runtime": [
+        "./src/server/jsx-dev-runtime.ts"
+      ]
+    }
+  },
+  "include": ["src", "tests", "scripts", "benchmarks", "examples"],
+  "exclude": ["node_modules", "dist", "**/dist"]
+}

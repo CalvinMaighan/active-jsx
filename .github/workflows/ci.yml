@@ -1,0 +1,74 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Lint
+        run: bun run lint
+
+      - name: Type check
+        run: |
+          bunx tsc --noEmit -p tsconfig.json
+          bun run test:types
+
+      - name: Test
+        run: bun test
+
+      - name: Build
+        run: bun run build
+
+      - name: Build examples
+        run: bun run examples
+
+      - name: Static example ships no JavaScript
+        run: |
+          if grep -qi "<script" examples/static/dist/index.html; then
+            echo "static example contains a script tag" >&2
+            exit 1
+          fi
+
+      - name: No DOM lookups in reactive paths
+        run: |
+          if grep -rnE "getElementById|querySelector" src/; then
+            echo "reactive targeting must not query the DOM" >&2
+            exit 1
+          fi
+
+      - name: Client and server stay separate
+        run: |
+          if grep -rn "\.\./server\|/server/" src/client src/shared; then
+            echo "client/shared must not import the server renderer" >&2
+            exit 1
+          fi
+          if grep -rn "\.\./client\|/client/" src/server src/shared; then
+            echo "server/shared must not import the client runtime" >&2
+            exit 1
+          fi
+
+      - name: Size budgets
+        run: bun run size
+
+      - name: Consume the packed tarball from a clean install
+        run: bun run scripts/verify-package.ts
