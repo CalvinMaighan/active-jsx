@@ -139,11 +139,24 @@ export type CustomElementProps<Child> = CommonProps<HTMLElement, Child> &
     [attribute: string]: any;
   };
 
+/**
+ * Attributes with no matching DOM property, so the mapped types above cannot
+ * find them.
+ */
+interface TagAttributes {
+  meta: { charset?: AttrValue; property?: AttrValue };
+  img: { crossorigin?: AttrValue; fetchpriority?: AttrValue };
+  link: { crossorigin?: AttrValue; imagesrcset?: AttrValue };
+  script: { crossorigin?: AttrValue };
+  iframe: { allowtransparency?: AttrValue };
+}
+
 type HTMLIntrinsics<Child> = {
   [K in keyof HTMLElementTagNameMap]: HTMLProps<
     HTMLElementTagNameMap[K],
     Child
-  >;
+  > &
+    (K extends keyof TagAttributes ? TagAttributes[K] : {});
 };
 
 type SVGIntrinsics<Child> = Omit<

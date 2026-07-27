@@ -31,10 +31,13 @@ const PAGES: User[][] = [
 let page = 0;
 
 async function loadUsers() {
-  ActiveState.set("USERS", (slice: UsersSlice | undefined) => ({
-    ...slice!,
-    status: "loading",
-  }));
+  ActiveState.set(
+    "USERS",
+    (slice: UsersSlice | undefined): UsersSlice => ({
+      ...slice!,
+      status: "loading",
+    }),
+  );
 
   // Stand-in for: await fetch("/api/users").then((response) => response.json())
   const payload = await new Promise<User[]>((resolve) =>
